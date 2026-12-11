@@ -1,0 +1,47 @@
+# ==============================================================================
+
+# robots.txt for A R COMPUTERS (https://abuit.in/)
+
+# Upload this file directly to your website root directory alongside index.html
+
+# ==============================================================================
+
+
+
+# Allow all standard search engine crawlers full access
+
+User-agent: *
+
+Allow: /
+
+Allow: /images/
+
+
+
+# Prevent indexing of temporary or server utility directories (if present)
+
+Disallow: /cgi-bin/
+
+Disallow: /tmp/
+
+Disallow: /.git/
+
+
+
+# Explicit rules for Googlebot & Googlebot-Image
+
+User-agent: Googlebot
+
+Allow: /
+
+
+
+User-agent: Googlebot-Image
+
+Allow: /images/
+
+
+
+# Primary XML Sitemap location
+
+Sitemap: https://abuit.in/sitemap.xml
