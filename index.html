@@ -166,15 +166,10 @@
       background-color: var(--bg-safari);
       color: var(--ink-primary);
       scroll-behavior: smooth;
-      overflow-x: hidden;
     }
 
     body {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(0, 122, 255, 0.11), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(50, 173, 230, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 45%, rgba(162, 204, 255, 0.14), transparent 55%),
-        linear-gradient(180deg, #F5F8FC 0%, #EDF3FA 48%, #F4F7FC 100%);
+      background-color: #F4F8FD;
       color: var(--ink-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: clip;
@@ -183,6 +178,39 @@
     }
 
     section[id] { scroll-margin-top: 80px; }
+
+    /* Distinct Crisp Section Borders & Alternating Apple Safari Surfaces */
+    .section-framed {
+      position: relative;
+      border-top: 1px solid rgba(15, 42, 82, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .section-framed::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(260px, 48%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 122, 255, 0.55), rgba(50, 173, 230, 0.55), transparent);
+      pointer-events: none;
+    }
+    .surface-hero {
+      background:
+        radial-gradient(circle at 16% 18%, rgba(0, 122, 255, 0.11), transparent 44%),
+        radial-gradient(circle at 84% 64%, rgba(50, 173, 230, 0.14), transparent 44%),
+        linear-gradient(180deg, #EDF4FC 0%, #F4F8FD 100%);
+    }
+    .surface-white {
+      background-color: #FFFFFF;
+    }
+    .surface-ice {
+      background: linear-gradient(180deg, #F0F5FC 0%, #EAF2FB 100%);
+    }
+    .surface-mist {
+      background: linear-gradient(180deg, #E8F0F9 0%, #EEF4FC 100%);
+    }
 
     /* Subtle macOS-style scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -228,16 +256,14 @@
     }
     .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
 
-    /* Apple Frosted Vibrancy Glass Surface */
+    /* Apple Frosted Vibrancy Glass Surface (GPU-Optimized for Butter-Smooth Scrolling) */
     .glass-panel {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 247, 254, 0.72) 100%);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 255, 0.92) 100%);
+      border: 1px solid rgba(15, 42, 82, 0.1);
       box-shadow:
-        0 14px 36px rgba(15, 42, 82, 0.07),
+        0 10px 28px rgba(15, 42, 82, 0.06),
         0 1px 2px rgba(15, 42, 82, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        inset 0 1px 0 rgba(255, 255, 255, 1);
       position: relative;
     }
 
@@ -245,9 +271,7 @@
     .reflective-card {
       position: relative;
       overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
     .reflective-card::before {
       content: '';
@@ -372,11 +396,9 @@
     .btn-primary:hover::after { left: 140%; }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(15, 42, 82, 0.12);
-      box-shadow: 0 6px 20px rgba(15, 42, 82, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 42, 82, 0.14);
+      box-shadow: 0 5px 16px rgba(15, 42, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
     .btn-glass:hover {
@@ -549,15 +571,12 @@
     <!-- ======================================================================
          SECTION 1: HERO SECTION — 3D SPHERE ON APPLE SAFARI SKY-MIST CANVAS
          ====================================================================== -->
-    <section id="home" class="relative flex min-h-[88vh] items-center overflow-hidden pt-24 pb-10 lg:pt-24 lg:pb-12">
+    <section id="home" class="surface-hero relative flex min-h-[88vh] items-center overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-12">
       <!-- Distributed Dot-Network Canvas -->
       <canvas id="hero-network-canvas" class="pointer-events-none absolute inset-0 h-full w-full opacity-90" aria-hidden="true"></canvas>
 
-      <!-- Soft Safari Sky Atmospheric Gradients -->
-      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_22%,rgba(0,122,255,0.12),transparent_46%),radial-gradient(circle_at_82%_62%,rgba(50,173,230,0.15),transparent_46%)]"></div>
-
       <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="grid grid-cols-1 items-center gap-4 sm:gap-8 lg:grid-cols-12">
 
           <!-- LEFT: Crisp Apple-Style Editorial Headline & Clear Actions -->
           <div class="lg:col-span-6 space-y-5">
@@ -624,14 +643,14 @@
 
           <!-- RIGHT: Interactive 3D Network Sphere + Frosted Apple Glass Cards -->
           <div class="relative lg:col-span-6">
-            <div id="hero-3d-stage" class="relative mx-auto flex h-[350px] w-full max-w-[580px] items-center justify-center sm:h-[440px] lg:h-[510px]">
+            <div id="hero-3d-stage" class="relative mx-auto flex h-[285px] w-full max-w-[580px] items-center justify-center sm:h-[440px] lg:h-[510px]">
               <div class="hero-light-beam pointer-events-none absolute inset-4 rounded-full"></div>
-              <div class="mirror-floor pointer-events-none absolute bottom-5 left-1/2 h-32 w-[82%] -translate-x-1/2 rounded-full"></div>
-              <div class="mirror-ring pointer-events-none absolute bottom-8 left-1/2 h-22 w-[64%] -translate-x-1/2 rounded-full"></div>
+              <div class="mirror-floor pointer-events-none absolute bottom-4 sm:bottom-5 left-1/2 h-24 sm:h-32 w-[82%] -translate-x-1/2 rounded-full"></div>
+              <div class="mirror-ring pointer-events-none absolute bottom-6 sm:bottom-8 left-1/2 h-16 sm:h-22 w-[64%] -translate-x-1/2 rounded-full"></div>
 
               <div id="hero-three-container" class="relative z-10 h-full w-full cursor-grab active:cursor-grabbing" aria-label="Interactive 3D corporate IT network sphere"></div>
 
-              <!-- Compact Floating Safari Glass Badges -->
+              <!-- Compact Floating Safari Glass Badges (Desktop / Tablet) -->
               <div data-parallax-depth="18" class="parallax-float animate-float-slow glass-panel pointer-events-none absolute top-5 left-0 z-20 hidden sm:flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-safariBlue/10 text-safariBlue">
                   <svg class="h-4.5 w-4.5 w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -658,7 +677,7 @@
                 </div>
               </div>
 
-              <div data-parallax-depth="22" class="parallax-float animate-float-alt glass-panel pointer-events-none absolute bottom-12 left-1 z-20 flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
+              <div data-parallax-depth="22" class="parallax-float animate-float-alt glass-panel pointer-events-none absolute bottom-12 left-1 z-20 hidden sm:flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
                 <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-safariBlue/10 text-safariBlue">
                   <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20" stroke-linecap="round"/>
@@ -670,7 +689,7 @@
                 </div>
               </div>
 
-              <div data-parallax-depth="-16" class="parallax-float animate-float-slow glass-panel pointer-events-none absolute bottom-10 right-1 z-20 flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
+              <div data-parallax-depth="-16" class="parallax-float animate-float-slow glass-panel pointer-events-none absolute bottom-10 right-1 z-20 hidden sm:flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
                 <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cerulean/10 text-cerulean">
                   <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 19h11a4 4 0 00.9-7.9A5.5 5.5 0 007.8 9.2 3.8 3.8 0 006.5 19z"/>
@@ -679,6 +698,33 @@
                 <div>
                   <p class="text-xs font-bold text-appleInk">Onsite &amp; Remote</p>
                   <p class="text-[10px] text-appleMuted">Rapid IT Desk</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile-Only Clean 2-Column Glass Pills (Zero Overlap Below 3D Sphere) -->
+            <div class="mt-2 grid grid-cols-2 gap-2.5 sm:hidden">
+              <div class="glass-panel flex items-center gap-2 rounded-2xl px-3 py-2.5">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-safariBlue/10 text-safariBlue">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-bold text-appleInk">PAN India Rentals</p>
+                  <p class="truncate text-[10px] text-appleMuted">Laptop · PC · Printer</p>
+                </div>
+              </div>
+
+              <div class="glass-panel flex items-center gap-2 rounded-2xl px-3 py-2.5">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cerulean/10 text-cerulean">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 19h11a4 4 0 00.9-7.9A5.5 5.5 0 007.8 9.2 3.8 3.8 0 006.5 19z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-bold text-appleInk">Onsite &amp; Remote</p>
+                  <p class="truncate text-[10px] text-appleMuted">Rapid IT Desk</p>
                 </div>
               </div>
             </div>
@@ -691,8 +737,8 @@
     <!-- ======================================================================
          SECTION 2: COMPANY INTRO — "Your Technology. Our Responsibility."
          ====================================================================== -->
-    <section id="intro" class="relative border-t border-white/80 bg-white/45 py-14 lg:py-16 overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 tech-grid-bg opacity-60"></div>
+    <section id="intro" class="section-framed surface-white relative py-14 lg:py-16 overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 tech-grid-bg opacity-45"></div>
       <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
@@ -739,7 +785,7 @@
     <!-- ======================================================================
          SECTION 3: CORE SERVICES (Clean, Scannable Bento Grid + Email Division)
          ====================================================================== -->
-    <section id="services" class="relative py-14 lg:py-16">
+    <section id="services" class="section-framed surface-ice relative py-14 lg:py-16">
       <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <p class="reveal font-mono text-xs font-semibold tracking-[0.18em] text-safariBlue uppercase">Core Capabilities</p>
@@ -909,7 +955,7 @@
     <!-- ======================================================================
          SECTION: IT INFRASTRUCTURE PROJECTS
          ====================================================================== -->
-    <section id="projects" class="relative border-t border-white/80 bg-white/45 py-14 lg:py-16">
+    <section id="projects" class="section-framed surface-white relative py-14 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -932,7 +978,7 @@
     <!-- ======================================================================
          SECTION 4: INDUSTRIES WE SERVE (10 Compact Cards · Auto RTL · Tap Play/Pause)
          ====================================================================== -->
-    <section id="industries" class="relative border-y border-white/80 py-14 lg:py-16 overflow-hidden">
+    <section id="industries" class="section-framed surface-mist relative py-14 lg:py-16 overflow-hidden">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -960,7 +1006,7 @@
     <!-- ======================================================================
          SECTION 5: WHY CHOOSE A R COMPUTERS (6-Node Hub, Renamed Node 03)
          ====================================================================== -->
-    <section id="why-us" class="relative bg-white/45 py-14 lg:py-16 overflow-hidden">
+    <section id="why-us" class="section-framed surface-white relative py-14 lg:py-16 overflow-hidden">
       <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <p class="reveal font-mono text-xs font-semibold tracking-[0.18em] text-safariBlue uppercase">Why A R COMPUTERS</p>
@@ -1080,7 +1126,7 @@
     <!-- ======================================================================
          SECTION 6: SUPPORT SLA (Clean Scannable Matrix)
          ====================================================================== -->
-    <section id="sla" class="relative border-t border-white/80 py-14 lg:py-16">
+    <section id="sla" class="section-framed surface-ice relative py-14 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -1154,7 +1200,7 @@
     <!-- ======================================================================
          SECTION 7: WORK PROCESS (5 Crisp Steps + Scroll-Animated Beam)
          ====================================================================== -->
-    <section id="process" class="relative border-t border-white/80 bg-white/45 py-14 lg:py-16 overflow-hidden">
+    <section id="process" class="section-framed surface-white relative py-14 lg:py-16 overflow-hidden">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <p class="reveal font-mono text-xs font-semibold tracking-[0.18em] text-safariBlue uppercase">How We Work</p>
@@ -1216,7 +1262,7 @@
     <!-- ======================================================================
          SECTION 8: CLIENT STORIES (Exact Genuine Testimonials)
          ====================================================================== -->
-    <section id="testimonials" class="relative border-t border-white/80 py-14 lg:py-16">
+    <section id="testimonials" class="section-framed surface-mist relative py-14 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -1291,7 +1337,7 @@
     <!-- ======================================================================
          SECTION 9: ABOUT US
          ====================================================================== -->
-    <section id="about" class="relative border-t border-white/80 bg-white/45 py-14 lg:py-16">
+    <section id="about" class="section-framed surface-white relative py-14 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
@@ -1374,7 +1420,7 @@
     <!-- ======================================================================
          OUR CLIENTS (Just Above FAQ · 17 Uploaded Logos RTL Infinite Loop)
          ====================================================================== -->
-    <section id="clients" class="relative border-t border-white/80 py-12 lg:py-14 overflow-hidden">
+    <section id="clients" class="section-framed surface-ice relative py-12 lg:py-14 overflow-hidden">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
         <p class="reveal font-mono text-xs font-semibold tracking-[0.18em] text-safariBlue uppercase">Trusted by 700+ Businesses</p>
         <h2 class="reveal reveal-delay-1 mt-1.5 font-display text-2xl font-extrabold tracking-tight text-appleInk sm:text-3xl">
@@ -1392,7 +1438,7 @@
     <!-- ======================================================================
          SECTION 10: FAQ ACCORDION
          ====================================================================== -->
-    <section id="faq" class="relative border-t border-white/80 bg-white/45 py-14 lg:py-16">
+    <section id="faq" class="section-framed surface-white relative py-14 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-3.5">
@@ -1417,7 +1463,7 @@
     <!-- ======================================================================
          SECTION 11: CONTACT SECTION (Live Web3Forms + Direct Actions)
          ====================================================================== -->
-    <section id="contact" class="relative border-t border-white/80 py-14 lg:py-16 overflow-hidden">
+    <section id="contact" class="section-framed surface-mist relative py-14 lg:py-16 overflow-hidden">
       <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <p class="reveal font-mono text-xs font-semibold tracking-[0.18em] text-safariBlue uppercase">Contact</p>
@@ -1635,13 +1681,13 @@
   <!-- ========================================================================
        SECTION 12: APPLE SAFARI FROSTED FOOTER (Original Logo, No Tagline)
        ======================================================================== -->
-  <footer class="relative border-t border-slate-200/80 bg-[#EAF0F7]/90 py-6 md:pt-12 md:pb-8 overflow-hidden">
-    <canvas id="footer-network-canvas" class="pointer-events-none absolute inset-0 h-full w-full opacity-50" aria-hidden="true"></canvas>
+  <footer class="section-framed relative bg-[#E3ECF7] pt-10 pb-7 md:pt-12 md:pb-8 overflow-hidden">
+    <canvas id="footer-network-canvas" class="pointer-events-none absolute inset-0 h-full w-full opacity-45" aria-hidden="true"></canvas>
 
     <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="hidden md:grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 pb-9 border-b border-slate-300/70">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-2 lg:grid-cols-12 pb-8 md:pb-9 border-b border-slate-300/70">
 
-        <div class="lg:col-span-4 space-y-3">
+        <div class="col-span-2 lg:col-span-4 space-y-3">
           <a href="#home" class="inline-flex items-center gap-2.5">
             <img src="images/mylogo.png" alt="A R COMPUTERS Logo"
               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://abuit.in/images/mylogo.png';}else{this.onerror=null;this.src='https://placehold.co/44x44/EAF3FC/007AFF?text=AR';}"
@@ -1655,7 +1701,7 @@
           </p>
         </div>
 
-        <div class="lg:col-span-3">
+        <div class="col-span-1 lg:col-span-3">
           <h3 class="font-mono text-[11px] font-semibold tracking-widest text-appleInk uppercase">Services</h3>
           <ul class="mt-3 space-y-1.5 text-xs text-appleMuted">
             <li><a href="#contact" data-prefill-service="Non-Comprehensive AMC" class="hover:text-safariBlue">Non-Comprehensive AMC</a></li>
@@ -1667,7 +1713,7 @@
           </ul>
         </div>
 
-        <div class="lg:col-span-2">
+        <div class="col-span-1 lg:col-span-2">
           <h3 class="font-mono text-[11px] font-semibold tracking-widest text-appleInk uppercase">Links</h3>
           <ul class="mt-3 space-y-1.5 text-xs text-appleMuted">
             <li><a href="#home" class="hover:text-safariBlue">Home</a></li>
@@ -1680,7 +1726,7 @@
           </ul>
         </div>
 
-        <div class="lg:col-span-3">
+        <div class="col-span-2 lg:col-span-3">
           <h3 class="font-mono text-[11px] font-semibold tracking-widest text-appleInk uppercase">Mumbai Desk</h3>
           <ul class="mt-3 space-y-2 text-xs text-appleMuted">
             <li>
@@ -1693,7 +1739,7 @@
         </div>
       </div>
 
-      <div class="md:mt-6 flex flex-col-reverse items-center justify-between gap-2 text-center text-xs text-appleMuted md:flex-row md:text-left">
+      <div class="mt-5 md:mt-6 flex flex-col-reverse items-center justify-between gap-2 text-center text-xs text-appleMuted md:flex-row md:text-left">
         <p>&copy; <span id="current-year">2026</span> A R COMPUTERS. All Rights Reserved.</p>
         <div class="flex items-center gap-2.5">
           <button type="button" data-legal-modal="privacy" class="hover:text-safariBlue transition">Privacy Policy</button>
@@ -2349,7 +2395,7 @@
           camera.position.set(0, 0.55, 6.4);
 
           const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobileViewport(), powerPreference: 'high-performance' });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1.5 : 2));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1.25 : 1.5));
           renderer.setSize(width, height);
           container.innerHTML = '';
           container.appendChild(renderer.domElement);
@@ -2368,7 +2414,7 @@
           scene.add(masterGroup);
 
           const mobile = isMobileViewport();
-          const sphereRadius = mobile ? 1.45 : 1.72;
+          const sphereRadius = mobile ? 1.38 : 1.72;
           const icoGeo = new THREE.IcosahedronGeometry(sphereRadius, mobile ? 1 : 2);
 
           // Geodesic Network Wireframe
@@ -2594,7 +2640,7 @@
           const parent = canvas.parentElement;
           width = parent ? parent.clientWidth : window.innerWidth;
           height = parent ? parent.clientHeight : window.innerHeight;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           canvas.width = width * dpr; canvas.height = height * dpr;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           createNodes();
@@ -2825,6 +2871,7 @@
 
         const processTrack = document.getElementById('process-track');
         const processFill = document.getElementById('process-line-fill');
+        const nav = document.getElementById('navbar');
         const navLinks = document.querySelectorAll('[data-nav]');
         const navSections = [
           { id: 'home', nav: 'home' }, { id: 'intro', nav: 'home' },
@@ -2834,33 +2881,71 @@
           { id: 'testimonials', nav: 'about' }, { id: 'about', nav: 'about' },
           { id: 'clients', nav: 'about' }, { id: 'faq', nav: 'about' },
           { id: 'contact', nav: 'contact' }
-        ].map((i) => ({ ...i, el: document.getElementById(i.id) })).filter((i) => i.el);
+        ].map((i) => ({ ...i, el: document.getElementById(i.id), top: 0 })).filter((i) => i.el);
+
+        let docScrollMax = 0;
+        let processVisible = false;
+        let lastActiveKey = 'home';
+        let lastScrolled = false;
+        let scrollTicking = false;
+
+        if (processTrack) {
+          new IntersectionObserver((entries) => {
+            processVisible = entries[0].isIntersecting;
+          }, { rootMargin: '120px 0px' }).observe(processTrack);
+        }
+
+        function cacheSectionOffsets() {
+          for (let i = 0; i < navSections.length; i++) {
+            navSections[i].top = navSections[i].el.offsetTop;
+          }
+          docScrollMax = document.documentElement.scrollHeight - window.innerHeight - 40;
+        }
 
         function updateScrollEffects() {
-          const nav = document.getElementById('navbar');
-          if (nav) nav.classList.toggle('scrolled', window.scrollY > 28);
+          scrollTicking = false;
+          const y = window.scrollY;
 
-          if (processTrack && processFill) {
+          const isScrolled = y > 28;
+          if (nav && isScrolled !== lastScrolled) {
+            lastScrolled = isScrolled;
+            nav.classList.toggle('scrolled', isScrolled);
+          }
+
+          if (processVisible && processTrack && processFill) {
             const rect = processTrack.getBoundingClientRect();
             const vh = window.innerHeight;
             const clamped = Math.max(0, Math.min(1, (vh * 0.78 - rect.top) / (rect.height + vh * 0.2)));
             processFill.style.transform = `scaleX(${clamped.toFixed(3)})`;
           }
 
-          const probe = window.scrollY + 140;
+          const probe = y + 140;
           let activeKey = 'home';
-          if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40)) {
+          if (y >= docScrollMax && docScrollMax > 0) {
             activeKey = 'contact';
           } else {
             for (let i = 0; i < navSections.length; i++) {
-              if (navSections[i].el.offsetTop <= probe) activeKey = navSections[i].nav;
+              if (navSections[i].top <= probe) activeKey = navSections[i].nav;
             }
           }
-          navLinks.forEach((l) => l.classList.toggle('active', l.dataset.nav === activeKey));
+
+          if (activeKey !== lastActiveKey) {
+            lastActiveKey = activeKey;
+            navLinks.forEach((l) => l.classList.toggle('active', l.dataset.nav === activeKey));
+          }
         }
 
-        window.addEventListener('scroll', updateScrollEffects, { passive: true });
-        window.addEventListener('resize', updateScrollEffects, { passive: true });
+        function onScroll() {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollEffects);
+          }
+        }
+
+        cacheSectionOffsets();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', () => { cacheSectionOffsets(); onScroll(); }, { passive: true });
+        setTimeout(cacheSectionOffsets, 500);
         updateScrollEffects();
       }
 
